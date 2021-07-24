@@ -1,8 +1,8 @@
 {
-  "name": "example-druxt-custom-module",
+  "name": "druxt-example-nuxt-custom-module",
   "dependencies": {
-    "druxt": "latest",
-    "nuxt": "latest"
+    "druxt": "link:../../../packages/druxt",
+    "nuxt-edge": "latest"
   },
   "scripts": {
     "dev": "nuxt",
