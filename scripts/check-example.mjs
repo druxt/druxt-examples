@@ -41,7 +41,7 @@ export const LINE = /^\d+(?:\.\d+)?\.x(?:-compat)?$/
 // A reference to a package outside the registry, which a clone of the
 // example alone does not have.
 const OUTSIDE = /^(?:link|portal|workspace):/
-// A file: reference may name a file inside the front end, such as a packed
+// A file: reference may name a file inside the frontend, such as a packed
 // theme. One that climbs out of it is the same problem as a link.
 const CLIMBS = /^file:(?:\.\.|\/)/
 const DEPENDENCIES = [
@@ -54,7 +54,7 @@ const DEPENDENCIES = [
 const SMOKE = ['mjs', 'js', 'ts', 'mts', 'cjs'].map(
   (extension) => `test/smoke.spec.${extension}`,
 )
-// What a smoke spec is called, wherever the manifest says it is.
+// The file name of a smoke spec, in whichever directory the manifest puts it.
 const SMOKE_NAME = /(?:^|\/)smoke\.spec\.(?:mjs|js|ts|mts|cjs)$/
 // A path that leaves the repository.
 const LEAVES = /^(?:\/|\.\.(?:\/|$))|\/\.\.(?:\/|$)/
@@ -99,7 +99,7 @@ export const checkManifest = (value) => {
     (!isText(value.app) || LEAVES.test(value.app))
   ) {
     wrong.push(
-      "names app, the front end's directory, as something outside the repository",
+      "names app, the frontend's directory, as something outside the repository",
     )
   }
   if (value.smoke !== undefined) {
@@ -150,7 +150,7 @@ export const checkExample = (directory, { branch } = {}) => {
   const failures = []
   const fail = (rule, message) => failures.push({ rule, message })
 
-  // The manifest: what the registry lists, with no other file read.
+  // The registry lists what the manifest holds, and reads no other file.
   const manifest = readJson(join(directory, MANIFEST))
   let app = '.'
   let named
@@ -185,7 +185,7 @@ export const checkExample = (directory, { branch } = {}) => {
     }
   }
 
-  // The front end: it installs from the registry, with nothing above it.
+  // The frontend installs from the registry, with nothing above it.
   const pkg = readJson(join(directory, app, 'package.json'))
   if (pkg.missing || pkg.invalid) {
     fail(
@@ -206,7 +206,7 @@ export const checkExample = (directory, { branch } = {}) => {
     if (outside.length) {
       fail(
         'standalone',
-        `package.json depends on a file outside the front end: ${outside.join(', ')}. Depend on the published package, so a clone of the example alone installs.`,
+        `package.json depends on a file outside the frontend: ${outside.join(', ')}. Depend on the published package, so a clone of the example alone installs.`,
       )
     }
     if (!isText(value.packageManager)) {
@@ -224,9 +224,9 @@ export const checkExample = (directory, { branch } = {}) => {
   }
 
   // The smoke spec, which is the same file on every branch of the example.
-  // It sits in the front end's test directory, or in the repository's, or
-  // where the manifest's "smoke" says: a suite on a Node of its own, as a
-  // Nuxt 2 example on Node 16 needs, is a package beside the front end.
+  // It sits in the frontend's test directory, or in the repository's, or
+  // at the path in the manifest's "smoke". A suite on a Node of its own,
+  // as a Nuxt 2 example on Node 16 needs, is a package beside the frontend.
   const candidates = named
     ? [named]
     : [...SMOKE.map((file) => join(app, file)), ...SMOKE]

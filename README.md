@@ -116,18 +116,19 @@ CI runs all of the above in `.github/workflows/ci.yml`:
 
 ## The registry
 
-`examples.json` lists the examples on this line that describe themselves
-with an `example.json` manifest: what each shows, its UI framework, its mock
-preset and its links. `npm run registry` rewrites it from the manifests, and
+`examples.json` is the list of examples on this line that have an
+`example.json` manifest. An entry gives the example's features, UI
+framework, mock preset and links. `npm run registry` rewrites it from the manifests, and
 CI fails when it is stale. The directories above came from druxt.js before
 manifests existed, so the registry does not list them.
 
 `npm run check -- <directory>` checks an example against the contract every
-example keeps: it installs on its own, starts on its mock, opens on
-StackBlitz and carries a smoke spec. The spec is `test/smoke.spec.mjs` in
-the front end or at the root, unless the manifest's `smoke` names another
-path. An example whose browser tests need a newer Node than its front end
-keeps them in a package of their own and names the spec there.
+example keeps. An example installs on its own and starts on its mock. It
+opens on StackBlitz, and it has a smoke spec. The spec is `test/smoke.spec.mjs` in
+the frontend or at the root, unless the manifest's `smoke` names another
+path. Browser tests that need a newer Node than the frontend go in a package of
+their own. The manifest's `smoke` is then the path to the spec in that
+package.
 
 ## Licence
 

@@ -69,7 +69,7 @@ test('a linked dependency', () => {
   assert.deepEqual(rules(directory), ['standalone'])
 })
 
-test('a file dependency inside the front end is allowed, and one above it is not', () => {
+test('a file dependency inside the frontend is allowed, and one above it is not', () => {
   const inside = example({
     'package.json': pkg({ dependencies: { theme: 'file:vendor/theme.tgz' } }),
   })
@@ -87,7 +87,7 @@ test('no packageManager, and no dev or test script', () => {
   assert.deepEqual(rules(directory), ['package-manager', 'scripts', 'scripts'])
 })
 
-test('a front end in a directory of its own', () => {
+test('a frontend in a directory of its own', () => {
   const directory = example({
     'example.json': manifest({ app: 'nuxt' }),
     'package.json': null,
@@ -105,7 +105,7 @@ test('an app outside the repository', () => {
   assert.match(failure.message, /outside the repository/)
 })
 
-test('a smoke spec in a test package beside the front end', () => {
+test('a smoke spec in a test package beside the frontend', () => {
   const directory = example({
     'example.json': manifest({
       app: 'nuxt',
@@ -120,7 +120,7 @@ test('a smoke spec in a test package beside the front end', () => {
   assert.deepEqual(rules(directory), [])
 })
 
-test('a smoke spec in the repository, with the front end in a directory', () => {
+test('a smoke spec in the repository, with the frontend in a directory', () => {
   const directory = example({
     'example.json': manifest({ app: 'nuxt' }),
     'package.json': { scripts: { test: 'playwright test' } },
