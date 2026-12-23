@@ -84,7 +84,7 @@ test('no packageManager, and no dev or test script', () => {
   const directory = example({
     'package.json': pkg({ packageManager: undefined, scripts: {} }),
   })
-  assert.deepEqual(rules(directory), ['package-manager', 'scripts'])
+  assert.deepEqual(rules(directory), ['package-manager', 'scripts', 'scripts'])
 })
 
 test('a front end in a directory of its own', () => {
@@ -103,6 +103,66 @@ test('an app outside the repository', () => {
     example({ 'example.json': manifest({ app: '../nuxt' }) }),
   )
   assert.match(failure.message, /outside the repository/)
+})
+
+test('a smoke spec in a test package beside the front end', () => {
+  const directory = example({
+    'example.json': manifest({
+      app: 'nuxt',
+      smoke: 'e2e/specs/smoke.spec.js',
+    }),
+    'package.json': null,
+    'test/smoke.spec.mjs': null,
+    'nuxt/package.json': pkg({ scripts: { dev: 'node scripts/dev.mjs' } }),
+    'e2e/package.json': { scripts: { test: 'playwright test' } },
+    'e2e/specs/smoke.spec.js': '',
+  })
+  assert.deepEqual(rules(directory), [])
+})
+
+test('a smoke spec in the repository, with the front end in a directory', () => {
+  const directory = example({
+    'example.json': manifest({ app: 'nuxt' }),
+    'package.json': { scripts: { test: 'playwright test' } },
+    'nuxt/package.json': pkg({ scripts: { dev: 'node scripts/dev.mjs' } }),
+  })
+  assert.deepEqual(rules(directory), [])
+})
+
+test('a smoke spec the manifest names and the repository lacks', () => {
+  const [failure, ...rest] = checkExample(
+    example({ 'example.json': manifest({ smoke: 'e2e/smoke.spec.js' }) }),
+  )
+  assert.equal(failure.rule, 'smoke-spec')
+  assert.match(failure.message, /e2e\/smoke\.spec\.js/)
+  assert.deepEqual(rest, [])
+})
+
+test('a smoke spec outside the repository, or under another name', () => {
+  for (const [smoke, pattern] of [
+    ['../smoke.spec.mjs', /outside the repository/],
+    ['test/../../smoke.spec.mjs', /outside the repository/],
+    ['e2e/specs/navigation.spec.js', /called smoke\.spec/],
+  ]) {
+    const failures = checkExample(
+      example({ 'example.json': manifest({ smoke }) }),
+    )
+    assert.match(failures[0].message, pattern)
+  }
+})
+
+test('a test package with no test script', () => {
+  const directory = example({
+    'example.json': manifest({ smoke: 'e2e/smoke.spec.js' }),
+    'e2e/package.json': { scripts: {} },
+    'e2e/smoke.spec.js': '',
+  })
+  const failures = checkExample(directory)
+  assert.deepEqual(
+    failures.map(({ rule }) => rule),
+    ['scripts'],
+  )
+  assert.match(failures[0].message, /e2e\/package\.json has no test script/)
 })
 
 test('a missing smoke spec', () => {

@@ -124,7 +124,10 @@ manifests existed, so the registry does not list them.
 
 `npm run check -- <directory>` checks an example against the contract every
 example keeps: it installs on its own, starts on its mock, opens on
-StackBlitz and carries a smoke spec.
+StackBlitz and carries a smoke spec. The spec is `test/smoke.spec.mjs` in
+the front end or at the root, unless the manifest's `smoke` names another
+path. An example whose browser tests need a newer Node than its front end
+keeps them in a package of their own and names the spec there.
 
 ## Licence
 

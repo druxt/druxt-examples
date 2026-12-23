@@ -5,8 +5,8 @@
  *   node scripts/check-example.mjs [directory] [--branch <name>]
  *
  * An example is a repository of its own, with a branch for each Druxt line.
- * Each branch installs on its own, runs with no Drupal, opens on StackBlitz
- * and describes itself in a manifest. This script fails when a branch breaks
+ * Each branch installs on its own, runs with no Drupal, opens on StackBlitz,
+ * carries a smoke spec and describes itself in a manifest. This script fails when a branch breaks
  * one of those rules, and names the rule.
  *
  * It needs Node alone, so an example copies it and runs it in its own CI.
@@ -14,7 +14,7 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** The manifest's file name. */
@@ -54,6 +54,10 @@ const DEPENDENCIES = [
 const SMOKE = ['mjs', 'js', 'ts', 'mts', 'cjs'].map(
   (extension) => `test/smoke.spec.${extension}`,
 )
+// What a smoke spec is called, wherever the manifest says it is.
+const SMOKE_NAME = /(?:^|\/)smoke\.spec\.(?:mjs|js|ts|mts|cjs)$/
+// A path that leaves the repository.
+const LEAVES = /^(?:\/|\.\.(?:\/|$))|\/\.\.(?:\/|$)/
 
 const readJson = (file) => {
   if (!existsSync(file)) return { missing: true }
@@ -92,11 +96,22 @@ export const checkManifest = (value) => {
   }
   if (
     value.app !== undefined &&
-    (!isText(value.app) || /^(?:\/|\.\.)/.test(value.app))
+    (!isText(value.app) || LEAVES.test(value.app))
   ) {
     wrong.push(
       "names app, the front end's directory, as something outside the repository",
     )
+  }
+  if (value.smoke !== undefined) {
+    if (!isText(value.smoke) || LEAVES.test(value.smoke)) {
+      wrong.push(
+        'names smoke, the smoke spec, as something outside the repository',
+      )
+    } else if (!SMOKE_NAME.test(value.smoke)) {
+      wrong.push(
+        `names smoke as "${value.smoke}". The file is called smoke.spec, with a JavaScript or TypeScript extension`,
+      )
+    }
   }
   const links = value.links
   if (
@@ -138,6 +153,7 @@ export const checkExample = (directory, { branch } = {}) => {
   // The manifest: what the registry lists, with no other file read.
   const manifest = readJson(join(directory, MANIFEST))
   let app = '.'
+  let named
   let drupal = false
   if (manifest.missing) {
     fail('manifest', `${MANIFEST} is missing.`)
@@ -147,7 +163,14 @@ export const checkExample = (directory, { branch } = {}) => {
     const value = manifest.value || {}
     for (const wrong of checkManifest(value))
       fail('manifest', `${MANIFEST} ${wrong}.`)
-    if (isText(value.app) && !/^(?:\/|\.\.)/.test(value.app)) app = value.app
+    if (isText(value.app) && !LEAVES.test(value.app)) app = value.app
+    if (
+      isText(value.smoke) &&
+      !LEAVES.test(value.smoke) &&
+      SMOKE_NAME.test(value.smoke)
+    ) {
+      named = value.smoke
+    }
     drupal = value.drupal === true
     if (
       branch &&
@@ -192,21 +215,46 @@ export const checkExample = (directory, { branch } = {}) => {
         'package.json has no packageManager. Name the one the example installs with, and its version.',
       )
     }
-    const scripts = ['dev', 'test'].filter((script) => !value.scripts?.[script])
-    if (scripts.length) {
+    if (!value.scripts?.dev) {
       fail(
         'scripts',
-        `package.json has no ${scripts.join(' or ')} script. dev starts the example on its mock, and test runs its browser specs.`,
+        `${join(app, 'package.json')} has no dev script. dev starts the example on its mock.`,
       )
     }
   }
 
   // The smoke spec, which is the same file on every branch of the example.
-  if (!SMOKE.some((file) => existsSync(join(directory, app, file)))) {
+  // It sits in the front end's test directory, or in the repository's, or
+  // where the manifest's "smoke" says: a suite on a Node of its own, as a
+  // Nuxt 2 example on Node 16 needs, is a package beside the front end.
+  const candidates = named
+    ? [named]
+    : [...SMOKE.map((file) => join(app, file)), ...SMOKE]
+  const smoke = candidates.find((file) => existsSync(join(directory, file)))
+  if (!smoke) {
     fail(
       'smoke-spec',
-      `The smoke spec is missing. Add ${join(app, 'test/smoke.spec.mjs')}, the same file on every branch.`,
+      named
+        ? `The smoke spec is missing. The manifest names it as ${named}.`
+        : `The smoke spec is missing. Add ${join(app, 'test/smoke.spec.mjs')}, the same file on every branch.`,
     )
+  } else {
+    // The package the spec belongs to runs it: the nearest package.json at
+    // or above the spec, inside the repository.
+    let folder = dirname(smoke)
+    while (
+      folder !== '.' &&
+      !existsSync(join(directory, folder, 'package.json'))
+    ) {
+      folder = dirname(folder)
+    }
+    const runner = readJson(join(directory, folder, 'package.json'))
+    if (!runner.value?.scripts?.test) {
+      fail(
+        'scripts',
+        `${join(folder, 'package.json')} has no test script. test runs the browser specs, the smoke spec among them.`,
+      )
+    }
   }
 
   // The backend the preset is recorded from, and a hosted example deploys.
