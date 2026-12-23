@@ -114,6 +114,18 @@ CI runs all of the above in `.github/workflows/ci.yml`:
 - Guides for the `custom-module` and `node-client` patterns are on the docs
   site under `/guides`.
 
+## The registry
+
+`examples.json` lists the examples on this line that describe themselves
+with an `example.json` manifest: what each shows, its UI framework, its mock
+preset and its links. `npm run registry` rewrites it from the manifests, and
+CI fails when it is stale. The directories above came from druxt.js before
+manifests existed, so the registry does not list them.
+
+`npm run check -- <directory>` checks an example against the contract every
+example keeps: it installs on its own, starts on its mock, opens on
+StackBlitz and carries a smoke spec.
+
 ## Licence
 
 [MIT](LICENSE), except `drupal/`. That directory is a Drupal site, so it is

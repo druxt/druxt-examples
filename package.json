@@ -1,0 +1,13 @@
+{
+  "name": "druxt-examples",
+  "private": true,
+  "description": "The example sites and apps for Druxt, and the registry that lists them.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check-example.mjs",
+    "lint:private": "node scripts/lint-private-refs.mjs",
+    "registry": "node scripts/registry.mjs",
+    "registry:check": "node scripts/registry.mjs --check",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

@@ -12,11 +12,13 @@ workflow:
       when: never
     - if: $CI_COMMIT_BRANCH
 
-lint:private:
+check:
   stage: lint
   image: node:22-alpine
   interruptible: true
   before_script:
     - apk add --no-cache git > /dev/null
   script:
-    - node scripts/lint-private-refs.mjs
+    - npm run lint:private
+    - npm run registry:check
+    - npm test
