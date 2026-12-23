@@ -1,4 +1,28 @@
-# DruxtJS Examples
+# Druxt examples
+
+The example sites and apps for [Druxt](https://druxtjs.org), the fully
+decoupled Drupal and Nuxt framework.
+
+This repository is the `examples/` directory of
+[druxt/druxt.js](https://github.com/druxt/druxt.js), where it is mounted as
+a git submodule. It has one branch for each Druxt line, `0.x`, `1.0.x` and
+`2.0.x`, and druxt.js mounts the branch that matches its own.
+
+## Run the examples from druxt.js
+
+The examples depend on the packages in a druxt.js checkout, so they run from
+there and not from a clone of this repository alone:
+
+```bash
+git clone https://github.com/druxt/druxt.js.git
+cd druxt.js
+yarn install
+yarn examples   # fetches this repository into examples/
+```
+
+Every path and command below is relative to the druxt.js root.
+
+## What is here
 
 The directories below cover the main ways to build with Druxt. They run
 from the all-in-one site module and three themed showcases to a plain-Node
@@ -88,3 +112,8 @@ CI runs all of the above in `.github/workflows/ci.yml`:
   README for the page table.
 - Guides for the `custom-module` and `node-client` patterns are on the docs
   site under `/guides`.
+
+## Licence
+
+[MIT](LICENSE), except `drupal/`. That directory is a Drupal site, so it is
+licensed [GPL-2.0-or-later](drupal/LICENSE.txt), as Drupal is.
