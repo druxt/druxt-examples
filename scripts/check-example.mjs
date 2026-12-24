@@ -41,8 +41,10 @@ export const LINE = /^\d+(?:\.\d+)?\.x(?:-compat)?$/
 // A reference to a package outside the registry, which a clone of the
 // example alone does not have.
 const OUTSIDE = /^(?:link|portal|workspace):/
-// A path, which a package manager takes with or without file: before it.
-const PATH = /^(?:file:|(?=\.{0,2}\/|~\/))/
+// A path, which a package manager takes with or without file: before it. It
+// takes the name of an archive as a path too, unless that is a web address.
+const PATH =
+  /^(?:file:|(?=\.{0,2}\/|~\/|[a-z]:\/)|(?!.*:\/\/)(?=.*\.(?:tgz|tar|tar\.gz)$))/i
 const DEPENDENCIES = [
   'dependencies',
   'devDependencies',
@@ -61,16 +63,18 @@ const LEAVES = /^(?:\/|\.\.(?:\/|$))|\/\.\.(?:\/|$)/
 /**
  * Whether a dependency needs something outside the frontend. A path may name
  * a file inside it, such as a packed theme. One that leads out of it is the
- * same problem as a link.
+ * same problem as a link. npm on Windows reads a backslash as a slash, so it
+ * counts as one wherever this runs.
  *
  * @param {string} spec - The dependency's version, range or address.
  * @returns {boolean} Whether a clone of the example alone lacks it.
  */
 const isOutside = (spec) => {
   if (OUTSIDE.test(spec)) return true
-  if (!PATH.test(spec)) return false
-  const path = posix.normalize(spec.replace(PATH, ''))
-  return /^(?:\/|~\/|\.\.(?:\/|$))/.test(path)
+  const given = spec.replace(/\\/g, '/')
+  if (!PATH.test(given)) return false
+  const path = posix.normalize(given.replace(PATH, ''))
+  return /^(?:\/|~\/|[a-z]:\/|\.\.(?:\/|$))/i.test(path)
 }
 
 /**

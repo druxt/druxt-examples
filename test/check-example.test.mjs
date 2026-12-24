@@ -224,12 +224,21 @@ test('a dependency on a directory is held to where its path leads', () => {
     'file:vendor/../../theme',
     'file:/srv/theme',
     'file:~/theme',
+    'file:..\\theme',
+    'file:vendor\\..\\..\\theme',
+    '..\\theme',
+    'C:\\theme',
+    'vendor/../../theme.tgz',
+    '../theme.tar.gz',
     '../theme',
   ]) {
     assert.deepEqual(standalone(theme), ['standalone'], theme)
   }
   for (const theme of [
     'file:./vendor/theme.tgz',
+    'file:vendor\\theme.tgz',
+    'vendor/theme.tgz',
+    'https://example.com/a/../../theme.tgz',
     'file:vendor/../theme',
     './vendor/theme',
   ]) {
