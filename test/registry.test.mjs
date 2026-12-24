@@ -116,3 +116,16 @@ test('a line with no examples yet has an empty registry', () => {
     examples: [],
   })
 })
+
+test('a manifest that is not an object is named', () => {
+  const { examples, problems } = gather(mount({ umami: 'null' }))
+  assert.deepEqual(examples, [])
+  assert.deepEqual(problems, ['umami/example.json does not hold an object.'])
+})
+
+test('a manifest does not name its own directory', () => {
+  const { examples } = gather(
+    mount({ umami: manifest({ directory: 'missing' }) }),
+  )
+  assert.equal(examples[0].directory, 'umami')
+})

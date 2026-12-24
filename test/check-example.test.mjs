@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { checkExample } from '../scripts/check-example.mjs'
 import { example, manifest, pkg } from './helpers.mjs'
 
@@ -19,18 +21,25 @@ test('a manifest that is not JSON', () => {
 })
 
 test('a manifest with a field missing names the field', () => {
-  const [failure] = checkExample(
+  const failures = checkExample(
     example({ 'example.json': manifest({ ui: '' }) }),
   )
-  assert.equal(failure.rule, 'manifest')
-  assert.match(failure.message, /needs ui/)
+  assert.deepEqual(
+    failures.map(({ rule }) => rule),
+    ['manifest'],
+  )
+  assert.match(failures[0].message, /needs ui/)
 })
 
 test('a line that is not a branch name', () => {
-  const [failure] = checkExample(
+  const failures = checkExample(
     example({ 'example.json': manifest({ druxt: 'latest' }) }),
   )
-  assert.match(failure.message, /Name it as its branch is named/)
+  assert.deepEqual(
+    failures.map(({ rule }) => rule),
+    ['manifest'],
+  )
+  assert.match(failures[0].message, /Name it as its branch is named/)
 })
 
 test('compat and three-part lines are lines', () => {
@@ -194,4 +203,71 @@ test('a README with no StackBlitz link and no real Drupal', () => {
 
 test('a missing README', () => {
   assert.deepEqual(rules(example({ 'README.md': null })), ['readme'])
+})
+
+test('a manifest that is not an object', () => {
+  for (const content of ['null', '[]', '"umami"']) {
+    const failures = checkExample(example({ 'example.json': content }))
+    assert.deepEqual(
+      failures.map(({ rule }) => rule),
+      ['manifest'],
+    )
+    assert.match(failures[0].message, /does not hold an object/)
+  }
+})
+
+test('a dependency on a directory is held to where its path leads', () => {
+  const standalone = (theme) =>
+    rules(example({ 'package.json': pkg({ dependencies: { theme } }) }))
+  for (const theme of [
+    'file:./../theme',
+    'file:vendor/../../theme',
+    'file:/srv/theme',
+    'file:~/theme',
+    '../theme',
+  ]) {
+    assert.deepEqual(standalone(theme), ['standalone'], theme)
+  }
+  for (const theme of [
+    'file:./vendor/theme.tgz',
+    'file:vendor/../theme',
+    './vendor/theme',
+  ]) {
+    assert.deepEqual(standalone(theme), [], theme)
+  }
+})
+
+test('an override inside an override is checked too', () => {
+  const directory = example({
+    'package.json': pkg({
+      overrides: {
+        'is-odd': { '.': '3.0.1', 'is-number': 'file:../is-number' },
+        'is-even': { '.': 'link:../is-even' },
+      },
+    }),
+  })
+  const failures = checkExample(directory)
+  assert.deepEqual(
+    failures.map(({ rule }) => rule),
+    ['standalone'],
+  )
+  assert.match(failures[0].message, /overrides\.is-odd\.is-number/)
+  assert.match(failures[0].message, /overrides\.is-even\.\. \(link:/)
+})
+
+test('the command checks the directory it is given', () => {
+  const script = fileURLToPath(
+    new URL('../scripts/check-example.mjs', import.meta.url),
+  )
+  const run = (args, cwd) =>
+    spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' })
+  const good = example()
+  const bad = example({ 'example.json': null })
+
+  assert.equal(run([good], bad).status, 0)
+  assert.equal(run([bad], good).status, 1)
+  assert.equal(run([], good).status, 0)
+  assert.equal(run([good, '--branch', '0.x'], bad).status, 0)
+  assert.equal(run(['--branch', '0.x', good], bad).status, 0)
+  assert.match(run(['--branch', '1.0.x'], good).stderr, /manifest-branch/)
 })

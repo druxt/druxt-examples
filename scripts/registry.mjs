@@ -50,7 +50,11 @@ export const gather = (root = ROOT) => {
     for (const wrong of checkManifest(manifest)) {
       problems.push(`${directory}/${MANIFEST} ${wrong}.`)
     }
-    examples.push({ directory, ...manifest })
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+      continue
+    }
+    // The directory is where the example is mounted, whatever its manifest says.
+    examples.push({ ...manifest, directory })
   }
 
   // A reader looks for a UI framework and should find one example for it.

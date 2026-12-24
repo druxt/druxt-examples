@@ -14,7 +14,7 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** The manifest's file name. */
@@ -41,9 +41,8 @@ export const LINE = /^\d+(?:\.\d+)?\.x(?:-compat)?$/
 // A reference to a package outside the registry, which a clone of the
 // example alone does not have.
 const OUTSIDE = /^(?:link|portal|workspace):/
-// A file: reference may name a file inside the frontend, such as a packed
-// theme. One that climbs out of it is the same problem as a link.
-const CLIMBS = /^file:(?:\.\.|\/)/
+// A path, which a package manager takes with or without file: before it.
+const PATH = /^(?:file:|(?=\.{0,2}\/|~\/))/
 const DEPENDENCIES = [
   'dependencies',
   'devDependencies',
@@ -58,6 +57,37 @@ const SMOKE = ['mjs', 'js', 'ts', 'mts', 'cjs'].map(
 const SMOKE_NAME = /(?:^|\/)smoke\.spec\.(?:mjs|js|ts|mts|cjs)$/
 // A path that leaves the repository.
 const LEAVES = /^(?:\/|\.\.(?:\/|$))|\/\.\.(?:\/|$)/
+
+/**
+ * Whether a dependency needs something outside the frontend. A path may name
+ * a file inside it, such as a packed theme. One that leads out of it is the
+ * same problem as a link.
+ *
+ * @param {string} spec - The dependency's version, range or address.
+ * @returns {boolean} Whether a clone of the example alone lacks it.
+ */
+const isOutside = (spec) => {
+  if (OUTSIDE.test(spec)) return true
+  if (!PATH.test(spec)) return false
+  const path = posix.normalize(spec.replace(PATH, ''))
+  return /^(?:\/|~\/|\.\.(?:\/|$))/.test(path)
+}
+
+/**
+ * Lists the dependencies a package.json field names. An override can hold
+ * more overrides, so it is read all the way down.
+ *
+ * @param {object} field - The field's value.
+ * @param {string} path - The field's name.
+ * @returns {Array<[string, string]>} Each dependency's path and version.
+ */
+const specsOf = (field, path) =>
+  Object.entries(field || {}).flatMap(([name, spec]) => {
+    if (typeof spec === 'string') return [[`${path}.${name}`, spec]]
+    return spec && typeof spec === 'object'
+      ? specsOf(spec, `${path}.${name}`)
+      : []
+  })
 
 const readJson = (file) => {
   if (!existsSync(file)) return { missing: true }
@@ -78,6 +108,9 @@ const isList = (value) => Array.isArray(value) && value.every(isText)
  * @returns {string[]} A sentence for each thing wrong with it.
  */
 export const checkManifest = (value) => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return ['does not hold an object']
+  }
   const wrong = []
   const text = TEXT.filter((field) => !isText(value[field]))
   if (text.length) wrong.push(`needs ${text.join(', ')}, each as text`)
@@ -160,9 +193,9 @@ export const checkExample = (directory, { branch } = {}) => {
   } else if (manifest.invalid) {
     fail('manifest', `${MANIFEST} is not valid JSON: ${manifest.invalid}`)
   } else {
-    const value = manifest.value || {}
-    for (const wrong of checkManifest(value))
+    for (const wrong of checkManifest(manifest.value))
       fail('manifest', `${MANIFEST} ${wrong}.`)
+    const value = manifest.value || {}
     if (isText(value.app) && !LEAVES.test(value.app)) app = value.app
     if (
       isText(value.smoke) &&
@@ -195,13 +228,9 @@ export const checkExample = (directory, { branch } = {}) => {
   } else {
     const value = pkg.value || {}
     const outside = DEPENDENCIES.flatMap((field) =>
-      Object.entries(value[field] || {})
-        .filter(
-          ([, spec]) =>
-            typeof spec === 'string' &&
-            (OUTSIDE.test(spec) || CLIMBS.test(spec)),
-        )
-        .map(([name, spec]) => `${field}.${name} (${spec})`),
+      specsOf(value[field], field)
+        .filter(([, spec]) => isOutside(spec))
+        .map(([name, spec]) => `${name} (${spec})`),
     )
     if (outside.length) {
       fail(
@@ -296,7 +325,9 @@ if (
   const at = args.indexOf('--branch')
   const branch = at === -1 ? undefined : args[at + 1]
   const directory = resolve(
-    args.find((arg, index) => !arg.startsWith('--') && index !== at + 1) || '.',
+    args.find(
+      (arg, index) => !arg.startsWith('--') && (at === -1 || index !== at + 1),
+    ) || '.',
   )
   const failures = checkExample(directory, { branch })
   for (const failure of failures)

@@ -122,6 +122,9 @@ framework, mock preset and links. `npm run registry` rewrites it from the manife
 CI fails when it is stale. The directories above came from druxt.js before
 manifests existed, so the registry does not list them.
 
+Run the two commands in this section from this repository's own directory, which
+is `examples/` in a druxt.js checkout.
+
 `npm run check -- <directory>` checks an example against the contract every
 example keeps. An example installs on its own and starts on its mock. It
 opens on StackBlitz, and it has a smoke spec. The spec is `test/smoke.spec.mjs` in
