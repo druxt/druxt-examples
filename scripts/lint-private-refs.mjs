@@ -19,7 +19,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 /** Development hosts that are meant to be here. */
-const ALLOWED = [/^localhost$/i, /^127\./, /^::1$/, /\.ddev\.site$/i, /\.lndo\.site$/i]
+const ALLOWED = [
+  /^localhost$/i,
+  /^127\./,
+  /^::1$/,
+  /\.ddev\.site$/i,
+  /\.lndo\.site$/i,
+]
 
 /** Hosts nobody outside the author's network can resolve. */
 const PRIVATE_HOST = [
@@ -60,7 +66,9 @@ export function findPrivateRefs(text) {
 
 /** Tracked files, which is the set that actually gets published. */
 export function trackedFiles(root = ROOT) {
-  return execFileSync('git', ['-C', root, 'ls-files', '-z'], { encoding: 'utf8' })
+  return execFileSync('git', ['-C', root, 'ls-files', '-z'], {
+    encoding: 'utf8',
+  })
     .split('\0')
     .filter(Boolean)
 }
@@ -111,7 +119,7 @@ export function main(root = ROOT) {
         '',
         'This repository is public. Replace the reference with a public one,',
         'or describe the thing without a URL.',
-      ].join('\n')
+      ].join('\n'),
     )
     process.exit(1)
   }

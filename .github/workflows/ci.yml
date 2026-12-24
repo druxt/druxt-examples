@@ -22,4 +22,8 @@ jobs:
         with:
           node-version: 22
       - name: Private references
-        run: node scripts/lint-private-refs.mjs
+        run: npm run lint:private
+      - name: Registry is current
+        run: npm run registry:check
+      - name: Tests
+        run: npm test
