@@ -219,6 +219,14 @@ test("a file's address is on GitHub, at one commit", () => {
     'https://raw.githubusercontent.com/druxt/druxt-example-umami/abc123/docs/poster.webp',
   )
   assert.equal(
+    fileAddress(
+      'https://github.com/druxt/druxt-example-umami',
+      'abc123',
+      'docs/poster#wide.webp',
+    ),
+    'https://raw.githubusercontent.com/druxt/druxt-example-umami/abc123/docs/poster%23wide.webp',
+  )
+  assert.equal(
     fileAddress('https://example.com/druxt/umami', 'abc123', 'poster.webp'),
     '',
   )

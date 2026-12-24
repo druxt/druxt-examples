@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { checkMounts, parse, urlOf } from '../scripts/mounts.mjs'
+import { checkMounts, main, parse, urlOf } from '../scripts/mounts.mjs'
 
 const mount = (path, changes = {}) => ({
   name: path,
@@ -25,6 +28,30 @@ test('reads the submodules from .gitmodules', () => {
     '',
   ].join('\n')
   assert.deepEqual(parse(text), [mount('umami'), mount('vue')])
+})
+
+test('reads a header with a comment after it, as Git does', () => {
+  const text = [
+    '[submodule "umami"] # The magazine',
+    '\tpath = umami',
+    '\turl = https://github.com/druxt/another.git',
+    '\tbranch = 0.x',
+  ].join('\n')
+  assert.match(checkMounts(parse(text))[0], /umami\/ is mounted from/)
+})
+
+test('the branch checked out is the line, when none is named', () => {
+  const root = mkdtempSync(join(tmpdir(), 'druxt-mounts-'))
+  execFileSync('git', ['init', '--quiet', '--initial-branch=2.0.x', root])
+  const settings = Object.entries(mount('umami', { branch: '1.0.x' }))
+    .filter(([key]) => key !== 'name')
+    .map(([key, value]) => `\t${key} = ${value}\n`)
+  writeFileSync(
+    join(root, '.gitmodules'),
+    `[submodule "umami"]\n${settings.join('')}`,
+  )
+  assert.equal(main([], root), 1)
+  assert.equal(main(['--branch', '1.0.x'], root), 0)
 })
 
 test('mounts on their own line keep every rule', () => {

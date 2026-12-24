@@ -81,7 +81,7 @@ export const fileAddress = (repository, commit, path) => {
     repository || '',
   )
   return at
-    ? `https://raw.githubusercontent.com/${at[1]}/${commit}/${path.replace(/^\.\//, '')}`
+    ? `https://raw.githubusercontent.com/${at[1]}/${commit}/${path.replace(/^\.\//, '').split('/').map(encodeURIComponent).join('/')}`
     : ''
 }
 

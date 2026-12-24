@@ -11,10 +11,11 @@ There is a branch for each Druxt version from 1.0, such as `1.0.x`. Every exampl
 ```sh
 git submodule update --init
 git submodule update --remote haven
+git add haven
 npm run registry
 ```
 
-Commit the submodule, `examples.json` and `registry.json` together.
+The registry reads the staged commit, so stage the example first. Commit it with `examples.json` and `registry.json`.
 
 ## Add an example
 

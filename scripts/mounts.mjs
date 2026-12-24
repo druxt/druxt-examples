@@ -12,6 +12,7 @@
  * line.
  */
 
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -31,17 +32,22 @@ export const urlOf = (name) =>
  *   Each submodule with its settings.
  */
 export const parse = (text) => {
-  const mounts = []
-  for (const line of text.split('\n')) {
-    const section = /^\[submodule "(.+)"\]\s*$/.exec(line)
-    if (section) {
-      mounts.push({ name: section[1] })
-      continue
-    }
-    const setting = /^\s*(path|url|branch)\s*=\s*(.+?)\s*$/.exec(line)
-    if (setting && mounts.length) mounts.at(-1)[setting[1]] = setting[2]
+  const mounts = new Map()
+  // Git reads its own file, so a header with a comment after it, or any other
+  // form Git takes, is not left out here.
+  const list = text.trim()
+    ? execFileSync('git', ['config', '--file', '-', '--null', '--list'], {
+        encoding: 'utf8',
+        input: text,
+      })
+    : ''
+  for (const entry of list.split('\0')) {
+    const [, name, key, value] =
+      /^submodule\.([^]+)\.(path|url|branch)\n([^]*)$/.exec(entry) || []
+    if (name)
+      mounts.set(name, { ...(mounts.get(name) || { name }), [key]: value })
   }
-  return mounts
+  return [...mounts.values()]
 }
 
 /**
@@ -84,6 +90,18 @@ export const checkMounts = (mounts, { branch } = {}) => {
   return wrong
 }
 
+/** The branch checked out, or nothing outside a branch. */
+const checkedOut = (root) => {
+  try {
+    return execFileSync('git', ['-C', root, 'branch', '--show-current'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return undefined
+  }
+}
+
 /**
  * The command.
  *
@@ -96,7 +114,7 @@ export const main = (argv, root = ROOT) => {
   const mounts = existsSync(file) ? parse(readFileSync(file, 'utf8')) : []
   const branch = argv.includes('--branch')
     ? argv[argv.indexOf('--branch') + 1]
-    : undefined
+    : checkedOut(root)
   const wrong = checkMounts(mounts, { branch })
   for (const sentence of wrong) console.error(sentence)
   if (wrong.length) return 1
