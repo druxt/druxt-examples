@@ -42,23 +42,10 @@ Set `DRUXT_BASE_URL` to your site's address when you start an example. Its READM
 
 [`examples.json`](examples.json) lists the examples here, with each one's features, UI framework, pictures and links. [`registry.json`](registry.json) has every Druxt version's list in one file, for a page that shows them.
 
-## Older examples
-
-These came from druxt.js, and run from a [druxt.js](https://github.com/druxt/druxt.js) checkout against the Drupal in `drupal/`:
-
-| Directory            | What it is                                                   |
-| -------------------- | ------------------------------------------------------------ |
-| `druxt-site`         | A full site on the `druxt-site` module                       |
-| `druxt-daisyui`      | Recipe Box: swipe through recipes and save the ones you like |
-| `druxt-bootstrapvue` | A content table that saves changes back to Drupal            |
-| `druxt-tailwind`     | The meal planner the Vue example began as                    |
-| `node-client`        | The command-line tool the Node.js example began as           |
-| `shared`             | The Cypress commands and content the others share            |
-
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers adding an example and the checks each one has to pass. Questions are welcome on the [Druxt Discord](https://discord.druxtjs.org).
 
 ## Licence
 
-[MIT](LICENSE), except `drupal/`. That directory is a Drupal site, so it is [GPL-2.0-or-later](drupal/LICENSE.txt), as Drupal is. Each linked example has its own licence.
+[MIT](LICENSE). Each example has its own licence.
