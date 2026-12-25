@@ -1,4 +1,172 @@
 {
-  "druxt": null,
-  "examples": []
+  "druxt": "1.0.x",
+  "examples": [
+    {
+      "name": "haven",
+      "title": "Drupal CMS Haven",
+      "description": "Drupal CMS's Haven site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with Tailwind CSS and daisyUI.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-haven/69e15fdf7d88dfc3e628d00c6dc96f16a021a09d/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-haven/69e15fdf7d88dfc3e628d00c6dc96f16a021a09d/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "daisyui",
+      "preset": "haven",
+      "drupal": false,
+      "features": [
+        "canvas",
+        "router",
+        "menu",
+        "metatags",
+        "views",
+        "entity"
+      ],
+      "drupalOnly": [],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-haven",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-haven",
+        "branch": "1.0.x",
+        "file": "components/druxt/canvas/sdc/haven-theme/Heading.vue",
+        "view": "both"
+      },
+      "directory": "haven"
+    },
+    {
+      "name": "mercury",
+      "title": "Drupal CMS Mercury",
+      "description": "Drupal CMS's Mercury Demo site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with UnoCSS.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/2764f2f9b062a1b306b76f0b972fef5b0c2a95fe/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/2764f2f9b062a1b306b76f0b972fef5b0c2a95fe/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "unocss",
+      "preset": "mercury",
+      "drupal": false,
+      "features": [
+        "canvas",
+        "router",
+        "menu",
+        "metatags",
+        "views"
+      ],
+      "drupalOnly": [
+        "views"
+      ],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-mercury",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-mercury",
+        "branch": "1.0.x",
+        "file": "components/druxt/canvas/sdc/mercury/Heading.vue",
+        "view": "both"
+      },
+      "directory": "mercury"
+    },
+    {
+      "name": "dashi",
+      "title": "Drupal CMS Dashi",
+      "description": "Drupal CMS's Dashi food magazine on Nuxt 2: Canvas pages rendered through Druxt wrapper components, with recipes and articles from views, styled with Tailwind CSS.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/3188dbd11cab072ada8272e87be93567cbc0c8a2/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/3188dbd11cab072ada8272e87be93567cbc0c8a2/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "tailwind",
+      "preset": "dashi",
+      "drupal": false,
+      "features": [
+        "canvas",
+        "router",
+        "menu",
+        "breadcrumb",
+        "views",
+        "entity",
+        "metatags",
+        "search"
+      ],
+      "drupalOnly": [
+        "search"
+      ],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-dashi",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-dashi",
+        "branch": "1.0.x",
+        "file": "components/druxt/canvas/sdc/dashi-theme/Heading.vue",
+        "view": "both"
+      },
+      "directory": "dashi"
+    },
+    {
+      "name": "vue",
+      "title": "Vue",
+      "description": "Druxt's client and store in a Vue 2 app with no Nuxt: drag Umami's recipes onto a week, and the totals and shopping list follow.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/de3f49ef926d27d77cdee0b09237e411e7d2c5d2/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/de3f49ef926d27d77cdee0b09237e411e7d2c5d2/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "vue",
+      "rendererVersion": "2.7",
+      "ui": "tailwind",
+      "preset": "umami",
+      "drupal": false,
+      "features": [
+        "client",
+        "store",
+        "no-nuxt"
+      ],
+      "drupalOnly": [],
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-vue",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-vue",
+        "branch": "1.0.x",
+        "file": "src/pages/Planner.vue",
+        "view": "both"
+      },
+      "directory": "vue"
+    },
+    {
+      "name": "nodejs",
+      "title": "Node.js",
+      "description": "A command-line tool on Druxt's clients in plain Node.js, with no Vue and no Nuxt: it lists a Drupal's resource types and views, prints schemas, samples entities and writes Druxt Entity wrapper stubs.",
+      "druxt": "1.0.x",
+      "renderer": "node",
+      "rendererVersion": "18",
+      "ui": "none",
+      "preset": "umami",
+      "drupal": false,
+      "features": [
+        "client",
+        "schema",
+        "no-nuxt"
+      ],
+      "drupalOnly": [],
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-nodejs",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-nodejs",
+        "branch": "1.0.x",
+        "file": "src/index.js",
+        "view": "editor"
+      },
+      "directory": "nodejs"
+    }
+  ]
 }

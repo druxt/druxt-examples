@@ -18,12 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Each example is a repository of its own, mounted here.
+          submodules: recursive
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: Private references
         run: npm run lint:private
+      - name: Mounts follow this line
+        run: npm run mounts -- --branch "${{ github.base_ref || github.ref_name }}"
+      # registry.json holds every line, so the other lines' branches are
+      # fetched.
       - name: Registry is current
-        run: npm run registry:check
+        run: npm run registry:check -- --fetch --line "${{ github.base_ref || github.ref_name }}"
       - name: Tests
         run: npm test

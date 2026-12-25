@@ -12,6 +12,12 @@ workflow:
       when: never
     - if: $CI_COMMIT_BRANCH
 
+# Each example is a repository of its own, mounted here as a submodule, and
+# the registry is gathered from their manifests.
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+  GIT_SUBMODULE_DEPTH: 1
+
 check:
   stage: lint
   image: node:22-alpine
@@ -20,5 +26,8 @@ check:
     - apk add --no-cache git > /dev/null
   script:
     - npm run lint:private
-    - npm run registry:check
+    - export LINE="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-$CI_COMMIT_REF_NAME}"
+    - npm run mounts -- --branch "$LINE"
+    # registry.json holds every line, so the other lines' branches are fetched.
+    - npm run registry:check -- --fetch --line "$LINE"
     - npm test

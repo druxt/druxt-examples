@@ -2,7 +2,13 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { checkExample } from '../scripts/check-example.mjs'
+import {
+  LABELS,
+  LICENSES,
+  checkExample,
+  checkManifest,
+  licence,
+} from '../scripts/check-example.mjs'
 import { example, manifest, pkg } from './helpers.mjs'
 
 const rules = (directory, options) =>
@@ -203,6 +209,163 @@ test('a README with no StackBlitz link and no real Drupal', () => {
 
 test('a missing README', () => {
   assert.deepEqual(rules(example({ 'README.md': null })), ['readme'])
+})
+
+test('links are https addresses', () => {
+  const wrong = checkManifest(
+    manifest({
+      links: {
+        repository: 'http://github.com/druxt/druxt-example-umami',
+        stackblitz: 'https://stackblitz.com/github/druxt/druxt-example-umami',
+        site: 'umami.example.com',
+      },
+    }),
+  ).join('\n')
+  assert.match(wrong, /links\.repository as something other than an https/)
+  assert.match(wrong, /links\.site as something other than an https/)
+  assert.doesNotMatch(wrong, /links\.stackblitz/)
+})
+
+test('a UI framework and a feature the registry has no name for', () => {
+  const wrong = checkManifest(
+    manifest({ ui: 'vuetify', features: ['site', 'sockets'], drupalOnly: [] }),
+  ).join('\n')
+  assert.match(wrong, /names the UI framework "vuetify"/)
+  assert.match(wrong, /lists sockets in features/)
+  for (const kind of ['renderer', 'ui', 'features']) {
+    for (const [slug, label] of Object.entries(LABELS[kind])) {
+      assert.match(slug, /^[a-z][a-z0-9-]*$/)
+      assert.ok(label)
+    }
+  }
+})
+
+test('a renderer the registry has no name for', () => {
+  assert.match(
+    checkManifest(manifest({ renderer: 'svelte' })).join('\n'),
+    /names the renderer "svelte", which is not one of node, nuxt, vue/,
+  )
+})
+
+test('a licence is an SPDX expression, and may be left out', () => {
+  assert.deepEqual(checkManifest(manifest()), [])
+  for (const license of [
+    'MIT',
+    'MIT AND GPL-2.0-or-later',
+    '(MIT AND GPL-2.0-or-later)',
+    'MIT OR (Apache-2.0 AND BSD-3-Clause)',
+  ]) {
+    assert.deepEqual(checkManifest(manifest({ license })), [], license)
+  }
+  for (const license of [
+    '',
+    'mit',
+    'GPL',
+    'GPLv2+',
+    'MIT AND',
+    'MIT GPL-2.0-or-later',
+    '(MIT',
+    'MIT)',
+    'MIT and GPL-2.0-or-later',
+    ['MIT'],
+    { type: 'MIT' },
+  ]) {
+    assert.match(
+      checkManifest(manifest({ license })).join('\n'),
+      /names license as .*, which is not an SPDX expression/,
+      JSON.stringify(license),
+    )
+  }
+  for (const id of LICENSES) assert.equal(licence(id), id)
+})
+
+test('one expression, however it is bracketed, reads the same', () => {
+  assert.equal(
+    licence('(MIT AND GPL-2.0-or-later)'),
+    'MIT AND GPL-2.0-or-later',
+  )
+  assert.equal(
+    licence('((MIT OR ISC)) AND (GPL-2.0-or-later)'),
+    '(MIT OR ISC) AND GPL-2.0-or-later',
+  )
+  assert.equal(licence('MIT OR (ISC AND MIT)'), 'MIT OR ISC AND MIT')
+  assert.equal(licence('MIT WITH Classpath-exception-2.0'), undefined)
+})
+
+test("the manifest's licence is the package's", () => {
+  const license = 'MIT AND GPL-2.0-or-later'
+  assert.deepEqual(
+    rules(
+      example({
+        'example.json': manifest({ license }),
+        'package.json': pkg({ license: `(${license})` }),
+      }),
+    ),
+    [],
+  )
+  assert.deepEqual(
+    rules(example({ 'example.json': manifest({ license }) })),
+    [],
+  )
+  const [failure] = checkExample(
+    example({
+      'example.json': manifest({ license }),
+      'package.json': pkg({ license: 'MIT' }),
+    }),
+  )
+  assert.equal(failure.rule, 'licence')
+  assert.match(failure.message, /names the licence MIT AND GPL-2\.0-or-later/)
+})
+
+test('how an example runs in a browser tab', () => {
+  const stackblitz = { repo: 'druxt/druxt-example-umami', branch: '0.x' }
+  assert.deepEqual(checkManifest(manifest({ stackblitz })), [])
+  assert.deepEqual(
+    checkManifest(
+      manifest({
+        stackblitz: {
+          ...stackblitz,
+          file: 'nuxt/pages/index.vue',
+          view: 'editor',
+        },
+      }),
+    ),
+    [],
+  )
+  const wrong = (changes) =>
+    checkManifest(manifest({ stackblitz: { ...stackblitz, ...changes } })).join(
+      '\n',
+    )
+  assert.match(
+    wrong({ repo: 'https://github.com/druxt/x' }),
+    /stackblitz\.repo/,
+  )
+  assert.match(wrong({ branch: '' }), /stackblitz\.branch/)
+  assert.match(wrong({ file: '../secrets' }), /stackblitz\.file/)
+  assert.match(wrong({ view: 'terminal' }), /stackblitz\.view as "terminal"/)
+  assert.match(
+    checkManifest(manifest({ stackblitz: 'druxt/x' })).join('\n'),
+    /stackblitz as something other than an object/,
+  )
+})
+
+test('a poster is a picture in the repository, and is there', () => {
+  const poster = 'docs/poster.webp'
+  assert.deepEqual(
+    rules(
+      example({ 'example.json': manifest({ poster }), [poster]: 'picture' }),
+    ),
+    [],
+  )
+  assert.deepEqual(rules(example({ 'example.json': manifest({ poster }) })), [
+    'poster',
+  ])
+  for (const wrong of ['../poster.webp', 'docs/poster.txt', 7]) {
+    assert.match(
+      checkManifest(manifest({ posterWide: wrong })).join('\n'),
+      /posterWide as something other than a picture/,
+    )
+  }
 })
 
 test('a manifest that is not an object', () => {

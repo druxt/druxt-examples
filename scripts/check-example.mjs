@@ -35,6 +35,72 @@ export const TEXT = [
 /** The manifest's fields that are lists of text. */
 export const LISTS = ['features', 'drupalOnly']
 
+/**
+ * What a manifest may name as its renderer, its UI framework and a feature,
+ * and how each is written for a reader. The registry carries these names, so
+ * a site that lists the examples keeps no list of its own. A new one is
+ * added here.
+ */
+export const LABELS = {
+  renderer: {
+    node: 'Node.js',
+    nuxt: 'Nuxt',
+    vue: 'Vue',
+  },
+  ui: {
+    bootstrap: 'Bootstrap',
+    daisyui: 'daisyUI',
+    none: 'No UI framework',
+    'nuxt-ui': 'Nuxt UI',
+    tailwind: 'Tailwind CSS',
+    unocss: 'UnoCSS',
+  },
+  features: {
+    blocks: 'Blocks',
+    breadcrumb: 'Breadcrumbs',
+    canvas: 'Drupal Canvas',
+    client: 'Druxt client',
+    commerce: 'Commerce',
+    entity: 'Entities',
+    menu: 'Menus',
+    metatags: 'Meta tags',
+    multilingual: 'Multilingual',
+    'no-nuxt': 'Without Nuxt',
+    router: 'Router',
+    schema: 'Schemas',
+    search: 'Search',
+    'sign-in': 'Sign in',
+    site: 'Druxt Site',
+    static: 'Static site',
+    store: 'Vuex store',
+    views: 'Views',
+  },
+}
+
+/**
+ * The licences an example may name, as SPDX identifiers. A new one is added
+ * here.
+ */
+export const LICENSES = [
+  'Apache-2.0',
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  'CC-BY-4.0',
+  'CC0-1.0',
+  'GPL-2.0-only',
+  'GPL-2.0-or-later',
+  'GPL-3.0-only',
+  'GPL-3.0-or-later',
+  'ISC',
+  'MIT',
+]
+
+/** How much of StackBlitz an example opens with. */
+export const VIEWS = ['preview', 'editor', 'both']
+
+/** The manifest's fields that name a picture of the example. */
+export const POSTERS = ['poster', 'posterWide']
+
 /** A Druxt line as druxt.js names it, or that line's compat branch. */
 export const LINE = /^\d+(?:\.\d+)?\.x(?:-compat)?$/
 
@@ -102,8 +168,93 @@ const readJson = (file) => {
   }
 }
 
+// An address a page may link to or load from.
+const HTTPS = /^https:\/\/\S+$/
+// A picture a browser shows.
+const PICTURE = /\.(?:webp|avif|png|jpe?g)$/i
+
 const isText = (value) => typeof value === 'string' && value !== ''
 const isList = (value) => Array.isArray(value) && value.every(isText)
+
+/**
+ * Reads an SPDX licence expression: identifiers from LICENSES, joined by AND
+ * and OR, with brackets. An example has no need of WITH or of "+".
+ *
+ * @param {unknown} value - The expression, such as "MIT AND GPL-2.0-or-later".
+ * @returns {string|undefined} The expression written one way, so two
+ *   spellings of the same one compare equal. Undefined when it is not one.
+ */
+export const licence = (value) => {
+  if (!isText(value)) return undefined
+  const tokens = value.match(/[()]|[^\s()]+/g) || []
+  let at = 0
+  // Each level returns its text and whether it holds an OR at its top, which
+  // is what needs brackets inside an AND.
+  const one = () => {
+    const token = tokens[at++]
+    if (token === '(') {
+      const inner = either()
+      if (!inner || tokens[at++] !== ')') return undefined
+      return inner
+    }
+    return LICENSES.includes(token) ? { text: token } : undefined
+  }
+  const joined = (word, next, wrap) => () => {
+    const parts = [next()]
+    while (tokens[at] === word) {
+      at += 1
+      parts.push(next())
+    }
+    if (parts.includes(undefined)) return undefined
+    if (parts.length === 1) return parts[0]
+    return {
+      text: parts.map(wrap).join(` ${word} `),
+      or: word === 'OR',
+    }
+  }
+  const both = joined('AND', one, (part) =>
+    part.or ? `(${part.text})` : part.text,
+  )
+  const either = joined('OR', both, (part) => part.text)
+  const whole = either()
+  return whole && at === tokens.length ? whole.text : undefined
+}
+
+/**
+ * Checks what a manifest says about running the example in a browser tab.
+ *
+ * The field is left out for an example that cannot run in one.
+ *
+ * @param {unknown} value - The manifest's stackblitz field.
+ * @returns {string[]} A sentence for each thing wrong with it.
+ */
+const checkStackblitz = (value) => {
+  if (value === undefined) return []
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return [
+      'names stackblitz as something other than an object. Leave it out when the example cannot run in a browser tab',
+    ]
+  }
+  const wrong = []
+  if (!isText(value.repo) || !/^[\w.-]+\/[\w.-]+$/.test(value.repo)) {
+    wrong.push('needs stackblitz.repo, as owner/name on GitHub')
+  }
+  if (!isText(value.branch)) wrong.push('needs stackblitz.branch')
+  if (
+    value.file !== undefined &&
+    (!isText(value.file) || LEAVES.test(value.file))
+  ) {
+    wrong.push(
+      'names stackblitz.file as something other than a file in the repository',
+    )
+  }
+  if (value.view !== undefined && !VIEWS.includes(value.view)) {
+    wrong.push(
+      `names stackblitz.view as "${value.view}", which is not one of ${VIEWS.join(', ')}`,
+    )
+  }
+  return wrong
+}
 
 /**
  * Checks a manifest's own fields.
@@ -158,8 +309,52 @@ export const checkManifest = (value) => {
     !isText(links.stackblitz)
   ) {
     wrong.push('needs links.repository and links.stackblitz')
-  } else if (links.site !== undefined && !isText(links.site)) {
-    wrong.push('names links.site as something other than text')
+  } else {
+    for (const [name, link] of Object.entries(links)) {
+      if (!isText(link) || !HTTPS.test(link)) {
+        wrong.push(
+          `names links.${name} as something other than an https address`,
+        )
+      }
+    }
+  }
+  if (
+    isText(value.renderer) &&
+    !Object.hasOwn(LABELS.renderer, value.renderer)
+  ) {
+    wrong.push(
+      `names the renderer "${value.renderer}", which is not one of ${Object.keys(LABELS.renderer).join(', ')}. A new one is added to LABELS in druxt-examples' scripts/check-example.mjs`,
+    )
+  }
+  if (value.license !== undefined && !licence(value.license)) {
+    wrong.push(
+      `names license as ${JSON.stringify(value.license)}, which is not an SPDX expression of ${LICENSES.join(', ')}, such as "MIT" or "MIT AND GPL-2.0-or-later". A new licence is added to LICENSES in druxt-examples' scripts/check-example.mjs`,
+    )
+  }
+  if (isText(value.ui) && !Object.hasOwn(LABELS.ui, value.ui)) {
+    wrong.push(
+      `names the UI framework "${value.ui}", which is not one of ${Object.keys(LABELS.ui).join(', ')}. A new one is added to LABELS in druxt-examples' scripts/check-example.mjs`,
+    )
+  }
+  if (isList(value.features)) {
+    const unlabelled = value.features.filter(
+      (feature) => !Object.hasOwn(LABELS.features, feature),
+    )
+    if (unlabelled.length) {
+      wrong.push(
+        `lists ${unlabelled.join(', ')} in features, which the registry has no name for. A new one is added to LABELS in druxt-examples' scripts/check-example.mjs`,
+      )
+    }
+  }
+  wrong.push(...checkStackblitz(value.stackblitz))
+  for (const field of POSTERS) {
+    const poster = value[field]
+    if (poster === undefined) continue
+    if (!isText(poster) || LEAVES.test(poster) || !PICTURE.test(poster)) {
+      wrong.push(
+        `names ${field} as something other than a picture in the repository, such as docs/poster.webp`,
+      )
+    }
   }
   if (isList(value.features) && isList(value.drupalOnly)) {
     const unknown = value.drupalOnly.filter(
@@ -192,6 +387,7 @@ export const checkExample = (directory, { branch } = {}) => {
   let app = '.'
   let named
   let drupal = false
+  let licensed
   if (manifest.missing) {
     fail('manifest', `${MANIFEST} is missing.`)
   } else if (manifest.invalid) {
@@ -209,6 +405,20 @@ export const checkExample = (directory, { branch } = {}) => {
       named = value.smoke
     }
     drupal = value.drupal === true
+    licensed = licence(value.license)
+    for (const field of POSTERS) {
+      const poster = value[field]
+      if (
+        isText(poster) &&
+        !LEAVES.test(poster) &&
+        !existsSync(join(directory, poster))
+      ) {
+        fail(
+          'poster',
+          `${MANIFEST} names ${field} as ${poster}, which is missing.`,
+        )
+      }
+    }
     if (
       branch &&
       LINE.test(branch) &&
@@ -240,6 +450,16 @@ export const checkExample = (directory, { branch } = {}) => {
       fail(
         'standalone',
         `package.json depends on a file outside the frontend: ${outside.join(', ')}. Depend on the published package, so a clone of the example alone installs.`,
+      )
+    }
+    if (
+      licensed &&
+      value.license !== undefined &&
+      licence(value.license) !== licensed
+    ) {
+      fail(
+        'licence',
+        `${MANIFEST} names the licence ${licensed}, and ${join(app, 'package.json')} names ${JSON.stringify(value.license)}. Name the same one in both.`,
       )
     }
     if (!isText(value.packageManager)) {

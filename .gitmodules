@@ -1,0 +1,20 @@
+[submodule "haven"]
+	path = haven
+	url = https://github.com/druxt/druxt-example-haven.git
+	branch = 1.0.x
+[submodule "mercury"]
+	path = mercury
+	url = https://github.com/druxt/druxt-example-mercury.git
+	branch = 1.0.x
+[submodule "dashi"]
+	path = dashi
+	url = https://github.com/druxt/druxt-example-dashi.git
+	branch = 1.0.x
+[submodule "vue"]
+	path = vue
+	url = https://github.com/druxt/druxt-example-vue.git
+	branch = 1.0.x
+[submodule "nodejs"]
+	path = nodejs
+	url = https://github.com/druxt/druxt-example-nodejs.git
+	branch = 1.0.x

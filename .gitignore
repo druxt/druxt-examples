@@ -1,15 +1,2 @@
-.nuxt
-.nuxt-cached
-.nuxt-storybook
-.yarn
-!yarn.lock
-
-# druxt.js ignored these for the examples while they lived in its tree.
 node_modules
-dist
-coverage
-reports
-package-lock.json
-**/test/cypress/screenshots
-**/test/cypress/videos
 .DS_Store
