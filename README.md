@@ -5,6 +5,10 @@
 
 Sites and apps built with [Druxt](https://druxtjs.org), the fully decoupled Drupal and Nuxt framework. These run in your browser, on recorded responses, so you don't need a Drupal site.
 
+[![The Umami front page: three recipe and article cards under the site header](https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster-wide.webp)](https://github.com/druxt/druxt-example-umami)
+
+[**Umami**](https://github.com/druxt/druxt-example-umami) is Drupal's food magazine, with Bootstrap: two languages, search, sign in and editing in place. [Open it in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x), or visit [the live site](https://umami.demo.druxtjs.org).
+
 | Haven                                                                                                                                                       | Mercury                                                                                                                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [![The Haven front page](https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-haven) | [![The Mercury front page](https://raw.githubusercontent.com/druxt/druxt-example-mercury/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-mercury) |
