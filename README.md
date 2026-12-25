@@ -5,9 +5,10 @@
 
 Sites and apps built with [Druxt](https://druxtjs.org), the fully decoupled Drupal and Nuxt framework. These run in your browser, on recorded responses, so you don't need a Drupal site.
 
-[![The Umami front page: three recipe and article cards under the site header](https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster-wide.webp)](https://github.com/druxt/druxt-example-umami)
-
-[**Umami**](https://github.com/druxt/druxt-example-umami) is Drupal's food magazine, with Bootstrap: two languages, search, sign in and editing in place. [Open it in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x), or visit [the live site](https://umami.demo.druxtjs.org).
+| Umami                                                                                                                                                                                             | Commerce                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [![The Umami front page](https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-umami)                                       | [![The shop's front page](https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-commerce) |
+| Drupal's Umami food magazine, with Bootstrap<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x)<br>[Visit the live site](https://umami.demo.druxtjs.org) | Centarro's Commerce Kickstart shop, with UnoCSS<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-commerce/tree/1.0.x)                     |
 
 | Haven                                                                                                                                                       | Mercury                                                                                                                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -19,7 +20,10 @@ Sites and apps built with [Druxt](https://druxtjs.org), the fully decoupled Drup
 | [![The Dashi front page](https://raw.githubusercontent.com/druxt/druxt-example-dashi/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-dashi)  | [![The meal planner, with recipes on a week](https://raw.githubusercontent.com/druxt/druxt-example-vue/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-vue) |
 | Drupal CMS's Dashi food magazine, with Tailwind CSS<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x?file=DEMO.md) | A meal planner in Vue, with no Nuxt<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x)                                               |
 
-There is also a [Node.js example](https://github.com/druxt/druxt-example-nodejs): a command-line tool on Druxt's clients, with no Vue and no Nuxt. [Open it in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x).
+| Node.js                                                                                                                                                                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <pre>$ npm run dev -- types<br>$ npm run dev -- sample node--recipe<br>$ npm run dev -- schema node--recipe<br>$ npm run dev -- stubs node--recipe<br>$ npm run dev -- views</pre>[See what each one prints](https://github.com/druxt/druxt-example-nodejs) |
+| A command-line tool on Druxt's clients, with no Vue and no Nuxt<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x)                                                                                                |
 
 ## Run one on your own machine
 
@@ -31,6 +35,8 @@ cd druxt-example-haven
 npm install
 npm run dev
 ```
+
+[Umami](https://github.com/druxt/druxt-example-umami#try-it) and [Commerce](https://github.com/druxt/druxt-example-commerce#try-it) keep their app in `nuxt/`. Their READMEs have the commands.
 
 Or fetch them all:
 
