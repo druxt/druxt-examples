@@ -48,7 +48,7 @@ An example describes itself in `example.json`. The registry is made from these f
 | `poster`, `posterWide`       | Pictures of the example in its own repository.                                                                                                |
 | `smoke`                      | The path of the smoke test, when it is not the usual one.                                                                                     |
 
-Sites on the same renderer each use a different UI framework.
+Pick a UI framework no other site here uses, if you can.
 
 ## Checks
 

@@ -7,8 +7,8 @@
           "name": "umami",
           "title": "Umami",
           "description": "Drupal's Umami food magazine as a full Druxt site on Nuxt 2: two languages, search, sign in, in-place editing and a Drupal backend to run it against, styled with Bootstrap.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-umami/aeb5f4a679e3a06fdf24311127be09faa2e00742/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-umami/aeb5f4a679e3a06fdf24311127be09faa2e00742/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-umami/96493bcb2c1dfb8570c5cb722dbca1ca8f3c41f6/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-umami/96493bcb2c1dfb8570c5cb722dbca1ca8f3c41f6/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "nuxt",
           "rendererVersion": "2",
@@ -47,8 +47,8 @@
           "name": "haven",
           "title": "Drupal CMS Haven",
           "description": "Drupal CMS's Haven site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with Tailwind CSS and daisyUI.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-haven/69e15fdf7d88dfc3e628d00c6dc96f16a021a09d/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-haven/69e15fdf7d88dfc3e628d00c6dc96f16a021a09d/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-haven/6da88d8265e4e76202dab7a7f847ac7526459346/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-haven/6da88d8265e4e76202dab7a7f847ac7526459346/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "nuxt",
           "rendererVersion": "2",
@@ -81,8 +81,8 @@
           "name": "mercury",
           "title": "Drupal CMS Mercury",
           "description": "Drupal CMS's Mercury Demo site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with UnoCSS.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/75017471a4bd4c4afc0b3c214d566f098da3f412/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/75017471a4bd4c4afc0b3c214d566f098da3f412/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/ee2aac2663c8da7cb09ef0a9a8926e30a24efa6e/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/ee2aac2663c8da7cb09ef0a9a8926e30a24efa6e/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "nuxt",
           "rendererVersion": "2",
@@ -116,8 +116,8 @@
           "name": "dashi",
           "title": "Drupal CMS Dashi",
           "description": "Drupal CMS's Dashi food magazine on Nuxt 2: Canvas pages rendered through Druxt wrapper components, with recipes and articles from views, styled with Tailwind CSS.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/3188dbd11cab072ada8272e87be93567cbc0c8a2/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/3188dbd11cab072ada8272e87be93567cbc0c8a2/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/adc632e93606bdbc36f50a231244a9b286a82e34/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/adc632e93606bdbc36f50a231244a9b286a82e34/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "nuxt",
           "rendererVersion": "2",
@@ -154,8 +154,8 @@
           "name": "vue",
           "title": "Vue",
           "description": "Druxt's client and store in a Vue 2 app with no Nuxt: drag Umami's recipes onto a week, and the totals and shopping list follow.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/de3f49ef926d27d77cdee0b09237e411e7d2c5d2/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/de3f49ef926d27d77cdee0b09237e411e7d2c5d2/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/fe69b8404422cd5f3c16b6df251661a6eae3bbdf/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/fe69b8404422cd5f3c16b6df251661a6eae3bbdf/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "vue",
           "rendererVersion": "2.7",
@@ -209,6 +209,46 @@
             "view": "editor"
           },
           "directory": "nodejs"
+        },
+        {
+          "name": "commerce",
+          "title": "Commerce",
+          "description": "Centarro's Commerce Kickstart shop on Nuxt 2: a catalogue, product pages, a cart and checkout, a blog, and one cart shared live between screens, with a Drupal backend to run it against, styled with UnoCSS.",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-commerce/691febe1123a2c3caab702cf3a4f61a44e43b8d8/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-commerce/691febe1123a2c3caab702cf3a4f61a44e43b8d8/docs/poster-wide.webp",
+          "druxt": "1.0.x",
+          "renderer": "nuxt",
+          "rendererVersion": "2",
+          "ui": "unocss",
+          "preset": "commerce",
+          "drupal": true,
+          "features": [
+            "site",
+            "router",
+            "entity",
+            "views",
+            "blocks",
+            "commerce",
+            "search",
+            "sign-in"
+          ],
+          "drupalOnly": [
+            "sign-in"
+          ],
+          "license": "MIT AND GPL-2.0-or-later",
+          "app": "nuxt",
+          "smoke": "e2e/specs/smoke.spec.js",
+          "links": {
+            "repository": "https://github.com/druxt/druxt-example-commerce",
+            "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-commerce/tree/1.0.x"
+          },
+          "stackblitz": {
+            "repo": "druxt/druxt-example-commerce",
+            "branch": "1.0.x",
+            "file": "nuxt/components/druxt/entity/product/physical/Full.vue",
+            "view": "both"
+          },
+          "directory": "commerce"
         }
       ]
     }

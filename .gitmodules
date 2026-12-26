@@ -22,3 +22,7 @@
 	path = nodejs
 	url = https://github.com/druxt/druxt-example-nodejs.git
 	branch = 1.0.x
+[submodule "commerce"]
+	path = commerce
+	url = https://github.com/druxt/druxt-example-commerce.git
+	branch = 1.0.x

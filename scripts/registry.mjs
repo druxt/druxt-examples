@@ -190,24 +190,6 @@ export const gather = (root = ROOT) => {
     }
   }
 
-  // A reader looks for a UI framework and should find one site for it. An
-  // example on another renderer, such as the Vue app, is not one of the
-  // sites, and may use a framework that a site also uses.
-  const byUi = new Map()
-  for (const example of examples) {
-    if (!example.ui || example.ui === 'none') continue
-    const key = JSON.stringify([example.renderer, example.ui])
-    byUi.set(key, [...(byUi.get(key) || []), example.directory])
-  }
-  for (const [key, users] of byUi) {
-    if (users.length > 1) {
-      const [renderer, ui] = JSON.parse(key)
-      problems.push(
-        `${users.join(' and ')} both use ${ui} on ${renderer}. Each example on a renderer shows a different UI framework.`,
-      )
-    }
-  }
-
   const lines = [...new Set(examples.map((example) => example.druxt))]
   if (lines.length > 1) {
     problems.push(

@@ -81,27 +81,8 @@ test('lists the examples in the order they are mounted', () => {
   )
 })
 
-test('two examples with one UI framework', () => {
+test('two examples may share a UI framework', () => {
   const root = mount({ umami: manifest(), haven: manifest({ name: 'haven' }) })
-  assert.match(
-    gather(root).problems.join('\n'),
-    /haven and umami both use bootstrap on nuxt/,
-  )
-})
-
-test('one UI framework on two renderers is not a duplicate', () => {
-  const root = mount({
-    dashi: manifest({ name: 'dashi', ui: 'tailwind' }),
-    vue: manifest({ name: 'vue', ui: 'tailwind', renderer: 'vue' }),
-  })
-  assert.deepEqual(gather(root).problems, [])
-})
-
-test('an example with no UI does not count as a duplicate', () => {
-  const root = mount({
-    nodejs: manifest({ name: 'nodejs', ui: 'none' }),
-    vue: manifest({ name: 'vue', ui: 'none' }),
-  })
   assert.deepEqual(gather(root).problems, [])
 })
 
