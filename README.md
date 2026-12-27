@@ -5,25 +5,82 @@
 
 Sites and apps built with [Druxt](https://druxtjs.org), the fully decoupled Drupal and Nuxt framework. These run in your browser, on recorded responses, so you don't need a Drupal site.
 
-| Umami                                                                                                                                                                                             | Commerce                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![The Umami front page](https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-umami)                                       | [![The shop's front page](https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-commerce)                                         |
-| Drupal's Umami food magazine, with Bootstrap<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x)<br>[Visit the live site](https://umami.demo.druxtjs.org) | Centarro's Commerce Kickstart shop, with UnoCSS<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-commerce/tree/1.0.x)<br>[Visit the live shop](https://commerce.demo.druxtjs.org) |
-
-| Haven                                                                                                                                                       | Mercury                                                                                                                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![The Haven front page](https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-haven) | [![The Mercury front page](https://raw.githubusercontent.com/druxt/druxt-example-mercury/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-mercury) |
-| Drupal CMS's Haven site, with daisyUI<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x?file=DEMO.md)              | Drupal CMS's Mercury component library, with UnoCSS<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x?file=DEMO.md)    |
-
-| Dashi                                                                                                                                                        | Vue                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![The Dashi front page](https://raw.githubusercontent.com/druxt/druxt-example-dashi/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-dashi)  | [![The meal planner, with recipes on a week](https://raw.githubusercontent.com/druxt/druxt-example-vue/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-vue) |
-| Drupal CMS's Dashi food magazine, with Tailwind CSS<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x?file=DEMO.md) | A meal planner in Vue, with no Nuxt<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x)                                               |
-
-| Node.js                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![A terminal: a command prints a Vue component for a recipe card](https://raw.githubusercontent.com/druxt/druxt-example-nodejs/1.0.x/docs/poster.webp)](https://github.com/druxt/druxt-example-nodejs) |
-| A command-line tool on Druxt's clients, with no Vue and no Nuxt<br>[Open in StackBlitz](https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x)                                            |
+<table>
+  <tr>
+    <th width="50%">
+      Umami<br>
+      <a href="https://github.com/druxt/druxt-example-umami"><img alt="The Umami front page" src="https://raw.githubusercontent.com/druxt/druxt-example-umami/1.0.x/docs/poster.webp"></a>
+    </th>
+    <th width="50%">
+      Commerce<br>
+      <a href="https://github.com/druxt/druxt-example-commerce"><img alt="The shop's front page" src="https://raw.githubusercontent.com/druxt/druxt-example-commerce/1.0.x/docs/poster.webp"></a>
+    </th>
+  </tr>
+  <tr>
+    <td>
+      Drupal's Umami food magazine, with Bootstrap<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x">Open in StackBlitz</a><br>
+      <a href="https://umami.demo.druxtjs.org">Visit the live site</a>
+    </td>
+    <td>
+      Centarro's Commerce Kickstart shop, with UnoCSS<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-commerce/tree/1.0.x">Open in StackBlitz</a><br>
+      <a href="https://commerce.demo.druxtjs.org">Visit the live shop</a>
+    </td>
+  </tr>
+  <tr>
+    <th width="50%">
+      Haven<br>
+      <a href="https://github.com/druxt/druxt-example-haven"><img alt="The Haven front page" src="https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp"></a>
+    </th>
+    <th width="50%">
+      Mercury<br>
+      <a href="https://github.com/druxt/druxt-example-mercury"><img alt="The Mercury front page" src="https://raw.githubusercontent.com/druxt/druxt-example-mercury/1.0.x/docs/poster.webp"></a>
+    </th>
+  </tr>
+  <tr>
+    <td>
+      Drupal CMS's Haven site, with daisyUI<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+    <td>
+      Drupal CMS's Mercury component library, with UnoCSS<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+  </tr>
+  <tr>
+    <th width="50%">
+      Dashi<br>
+      <a href="https://github.com/druxt/druxt-example-dashi"><img alt="The Dashi front page" src="https://raw.githubusercontent.com/druxt/druxt-example-dashi/1.0.x/docs/poster.webp"></a>
+    </th>
+    <th width="50%">
+      Vue<br>
+      <a href="https://github.com/druxt/druxt-example-vue"><img alt="The meal planner, with recipes on a week" src="https://raw.githubusercontent.com/druxt/druxt-example-vue/1.0.x/docs/poster.webp"></a>
+    </th>
+  </tr>
+  <tr>
+    <td>
+      Drupal CMS's Dashi food magazine, with Tailwind CSS<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+    <td>
+      A meal planner in Vue, with no Nuxt<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x">Open in StackBlitz</a>
+    </td>
+  </tr>
+  <tr>
+    <th width="50%">
+      Node.js<br>
+      <a href="https://github.com/druxt/druxt-example-nodejs"><img alt="A terminal: a command prints a Vue component for a recipe card" src="https://raw.githubusercontent.com/druxt/druxt-example-nodejs/1.0.x/docs/poster.webp"></a>
+    </th>
+  </tr>
+  <tr>
+    <td>
+      A command-line tool on Druxt's clients, with no Vue and no Nuxt<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x">Open in StackBlitz</a>
+    </td>
+  </tr>
+</table>
 
 ## Run one on your own machine
 
