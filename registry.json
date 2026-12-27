@@ -7,8 +7,8 @@
           "name": "umami",
           "title": "Umami",
           "description": "Drupal's Umami food magazine as a full Druxt site on Nuxt 2: two languages, search, sign in, in-place editing and a Drupal backend to run it against, styled with Bootstrap.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-umami/96493bcb2c1dfb8570c5cb722dbca1ca8f3c41f6/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-umami/96493bcb2c1dfb8570c5cb722dbca1ca8f3c41f6/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-umami/30d716720cd0a8dbe84fcb48f549439a46f064d4/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-umami/30d716720cd0a8dbe84fcb48f549439a46f064d4/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "nuxt",
           "rendererVersion": "2",
@@ -154,8 +154,8 @@
           "name": "vue",
           "title": "Vue",
           "description": "Druxt's client and store in a Vue 2 app with no Nuxt: drag Umami's recipes onto a week, and the totals and shopping list follow.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/fe69b8404422cd5f3c16b6df251661a6eae3bbdf/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/fe69b8404422cd5f3c16b6df251661a6eae3bbdf/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/b7f59df5a21c4eafba9f1e91036ed08afedd8883/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/b7f59df5a21c4eafba9f1e91036ed08afedd8883/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "vue",
           "rendererVersion": "2.7",
@@ -171,13 +171,13 @@
           "license": "MIT",
           "links": {
             "repository": "https://github.com/druxt/druxt-example-vue",
-            "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x"
+            "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x?file=src/pages/Planner.vue&view=preview"
           },
           "stackblitz": {
             "repo": "druxt/druxt-example-vue",
             "branch": "1.0.x",
             "file": "src/pages/Planner.vue",
-            "view": "both"
+            "view": "preview"
           },
           "directory": "vue"
         },
@@ -185,6 +185,8 @@
           "name": "nodejs",
           "title": "Node.js",
           "description": "A command-line tool on Druxt's clients in plain Node.js, with no Vue and no Nuxt: it lists a Drupal's resource types and views, prints schemas, samples entities and writes Druxt Entity wrapper stubs.",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-nodejs/ddd958ee03804be789fc4f1149ce5f61b66b6d53/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-nodejs/ddd958ee03804be789fc4f1149ce5f61b66b6d53/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "node",
           "rendererVersion": "18",
@@ -214,8 +216,8 @@
           "name": "commerce",
           "title": "Commerce",
           "description": "Centarro's Commerce Kickstart shop on Nuxt 2: a catalogue, product pages, a cart and checkout, a blog, and one cart shared live between screens, with a Drupal backend to run it against, styled with UnoCSS.",
-          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-commerce/691febe1123a2c3caab702cf3a4f61a44e43b8d8/docs/poster.webp",
-          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-commerce/691febe1123a2c3caab702cf3a4f61a44e43b8d8/docs/poster-wide.webp",
+          "poster": "https://raw.githubusercontent.com/druxt/druxt-example-commerce/4fba39c3a0978cbbce83f5ba99b739b5a358a34e/docs/poster.webp",
+          "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-commerce/4fba39c3a0978cbbce83f5ba99b739b5a358a34e/docs/poster-wide.webp",
           "druxt": "1.0.x",
           "renderer": "nuxt",
           "rendererVersion": "2",
