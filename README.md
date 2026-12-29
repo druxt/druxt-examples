@@ -30,6 +30,26 @@ Sites and apps built with [Druxt](https://druxtjs.org), the fully decoupled Drup
   </tr>
   <tr>
     <th width="50%">
+      LocalGov Drupal<br>
+      <a href="https://github.com/druxt/druxt-example-localgov"><img alt="The council site's front page" src="https://raw.githubusercontent.com/druxt/druxt-example-localgov/1.0.x/docs/poster.webp"></a>
+    </th>
+    <th width="50%">
+      Open Social<br>
+      <a href="https://github.com/druxt/druxt-example-opensocial"><img alt="A member's home page, with a stream of posts" src="https://raw.githubusercontent.com/druxt/druxt-example-opensocial/1.0.x/docs/poster.webp"></a>
+    </th>
+  </tr>
+  <tr>
+    <td>
+      LocalGov Drupal's demo council, in four governments' design systems<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-localgov/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+    <td>
+      Open Social's demo community, with Bulma<br>
+      <a href="https://stackblitz.com/github/druxt/druxt-example-opensocial/tree/1.0.x?file=DEMO.md">Open in StackBlitz</a>
+    </td>
+  </tr>
+  <tr>
+    <th width="50%">
       Haven<br>
       <a href="https://github.com/druxt/druxt-example-haven"><img alt="The Haven front page" src="https://raw.githubusercontent.com/druxt/druxt-example-haven/1.0.x/docs/poster.webp"></a>
     </th>

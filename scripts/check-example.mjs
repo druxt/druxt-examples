@@ -49,7 +49,9 @@ export const LABELS = {
   },
   ui: {
     bootstrap: 'Bootstrap',
+    bulma: 'Bulma',
     daisyui: 'daisyUI',
+    'govuk-frontend': 'GOV.UK Frontend',
     none: 'No UI framework',
     'nuxt-ui': 'Nuxt UI',
     tailwind: 'Tailwind CSS',

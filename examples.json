@@ -5,8 +5,8 @@
       "name": "umami",
       "title": "Umami",
       "description": "Drupal's Umami food magazine as a full Druxt site on Nuxt 2: two languages, search, sign in, in-place editing and a Drupal backend to run it against, styled with Bootstrap.",
-      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-umami/30d716720cd0a8dbe84fcb48f549439a46f064d4/docs/poster.webp",
-      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-umami/30d716720cd0a8dbe84fcb48f549439a46f064d4/docs/poster-wide.webp",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-umami/9861b62aa23d830636d1d2eb4f906906910a973f/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-umami/9861b62aa23d830636d1d2eb4f906906910a973f/docs/poster-wide.webp",
       "druxt": "1.0.x",
       "renderer": "nuxt",
       "rendererVersion": "2",
@@ -40,175 +40,6 @@
         "view": "both"
       },
       "directory": "umami"
-    },
-    {
-      "name": "haven",
-      "title": "Drupal CMS Haven",
-      "description": "Drupal CMS's Haven site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with Tailwind CSS and daisyUI.",
-      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-haven/6da88d8265e4e76202dab7a7f847ac7526459346/docs/poster.webp",
-      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-haven/6da88d8265e4e76202dab7a7f847ac7526459346/docs/poster-wide.webp",
-      "druxt": "1.0.x",
-      "renderer": "nuxt",
-      "rendererVersion": "2",
-      "ui": "daisyui",
-      "preset": "haven",
-      "drupal": false,
-      "features": [
-        "canvas",
-        "router",
-        "menu",
-        "metatags",
-        "views",
-        "entity"
-      ],
-      "drupalOnly": [],
-      "license": "MIT AND GPL-2.0-or-later",
-      "links": {
-        "repository": "https://github.com/druxt/druxt-example-haven",
-        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x"
-      },
-      "stackblitz": {
-        "repo": "druxt/druxt-example-haven",
-        "branch": "1.0.x",
-        "file": "components/druxt/canvas/sdc/haven-theme/Heading.vue",
-        "view": "both"
-      },
-      "directory": "haven"
-    },
-    {
-      "name": "mercury",
-      "title": "Drupal CMS Mercury",
-      "description": "Drupal CMS's Mercury Demo site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with UnoCSS.",
-      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/ee2aac2663c8da7cb09ef0a9a8926e30a24efa6e/docs/poster.webp",
-      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/ee2aac2663c8da7cb09ef0a9a8926e30a24efa6e/docs/poster-wide.webp",
-      "druxt": "1.0.x",
-      "renderer": "nuxt",
-      "rendererVersion": "2",
-      "ui": "unocss",
-      "preset": "mercury",
-      "drupal": false,
-      "features": [
-        "canvas",
-        "router",
-        "menu",
-        "metatags",
-        "views"
-      ],
-      "drupalOnly": [
-        "views"
-      ],
-      "license": "MIT AND GPL-2.0-or-later",
-      "links": {
-        "repository": "https://github.com/druxt/druxt-example-mercury",
-        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x"
-      },
-      "stackblitz": {
-        "repo": "druxt/druxt-example-mercury",
-        "branch": "1.0.x",
-        "file": "components/druxt/canvas/sdc/mercury/Heading.vue",
-        "view": "both"
-      },
-      "directory": "mercury"
-    },
-    {
-      "name": "dashi",
-      "title": "Drupal CMS Dashi",
-      "description": "Drupal CMS's Dashi food magazine on Nuxt 2: Canvas pages rendered through Druxt wrapper components, with recipes and articles from views, styled with Tailwind CSS.",
-      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/adc632e93606bdbc36f50a231244a9b286a82e34/docs/poster.webp",
-      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/adc632e93606bdbc36f50a231244a9b286a82e34/docs/poster-wide.webp",
-      "druxt": "1.0.x",
-      "renderer": "nuxt",
-      "rendererVersion": "2",
-      "ui": "tailwind",
-      "preset": "dashi",
-      "drupal": false,
-      "features": [
-        "canvas",
-        "router",
-        "menu",
-        "breadcrumb",
-        "views",
-        "entity",
-        "metatags",
-        "search"
-      ],
-      "drupalOnly": [
-        "search"
-      ],
-      "license": "MIT AND GPL-2.0-or-later",
-      "links": {
-        "repository": "https://github.com/druxt/druxt-example-dashi",
-        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x"
-      },
-      "stackblitz": {
-        "repo": "druxt/druxt-example-dashi",
-        "branch": "1.0.x",
-        "file": "components/druxt/canvas/sdc/dashi-theme/Heading.vue",
-        "view": "both"
-      },
-      "directory": "dashi"
-    },
-    {
-      "name": "vue",
-      "title": "Vue",
-      "description": "Druxt's client and store in a Vue 2 app with no Nuxt: drag Umami's recipes onto a week, and the totals and shopping list follow.",
-      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/b7f59df5a21c4eafba9f1e91036ed08afedd8883/docs/poster.webp",
-      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/b7f59df5a21c4eafba9f1e91036ed08afedd8883/docs/poster-wide.webp",
-      "druxt": "1.0.x",
-      "renderer": "vue",
-      "rendererVersion": "2.7",
-      "ui": "tailwind",
-      "preset": "umami",
-      "drupal": false,
-      "features": [
-        "client",
-        "store",
-        "no-nuxt"
-      ],
-      "drupalOnly": [],
-      "license": "MIT",
-      "links": {
-        "repository": "https://github.com/druxt/druxt-example-vue",
-        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x?file=src/pages/Planner.vue&view=preview"
-      },
-      "stackblitz": {
-        "repo": "druxt/druxt-example-vue",
-        "branch": "1.0.x",
-        "file": "src/pages/Planner.vue",
-        "view": "preview"
-      },
-      "directory": "vue"
-    },
-    {
-      "name": "nodejs",
-      "title": "Node.js",
-      "description": "A command-line tool on Druxt's clients in plain Node.js, with no Vue and no Nuxt: it lists a Drupal's resource types and views, prints schemas, samples entities and writes Druxt Entity wrapper stubs.",
-      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-nodejs/ddd958ee03804be789fc4f1149ce5f61b66b6d53/docs/poster.webp",
-      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-nodejs/ddd958ee03804be789fc4f1149ce5f61b66b6d53/docs/poster-wide.webp",
-      "druxt": "1.0.x",
-      "renderer": "node",
-      "rendererVersion": "18",
-      "ui": "none",
-      "preset": "umami",
-      "drupal": false,
-      "features": [
-        "client",
-        "schema",
-        "no-nuxt"
-      ],
-      "drupalOnly": [],
-      "license": "MIT",
-      "links": {
-        "repository": "https://github.com/druxt/druxt-example-nodejs",
-        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x"
-      },
-      "stackblitz": {
-        "repo": "druxt/druxt-example-nodejs",
-        "branch": "1.0.x",
-        "file": "src/index.js",
-        "view": "editor"
-      },
-      "directory": "nodejs"
     },
     {
       "name": "commerce",
@@ -249,6 +80,240 @@
         "view": "both"
       },
       "directory": "commerce"
+    },
+    {
+      "name": "localgov",
+      "title": "LocalGov Drupal",
+      "description": "LocalGov Drupal's demo council on Nuxt 2: services, guides, news, events and directories, drawn in the design systems of Australia, Singapore, the UK and the US.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-localgov/eab393ee6ac59c886b9c01e0799a95a4feb6fb09/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-localgov/eab393ee6ac59c886b9c01e0799a95a4feb6fb09/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "govuk-frontend",
+      "preset": "localgov",
+      "drupal": false,
+      "features": [
+        "router",
+        "entity",
+        "menu",
+        "breadcrumb",
+        "views"
+      ],
+      "drupalOnly": [],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-localgov",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-localgov/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-localgov",
+        "branch": "1.0.x",
+        "file": "components/govuk/NavigationCard.vue",
+        "view": "both"
+      },
+      "directory": "localgov"
+    },
+    {
+      "name": "opensocial",
+      "title": "Open Social",
+      "description": "Open Social's demo community on Nuxt 2: groups, topics, events and members, where Drupal decides what each member reads and writes.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-opensocial/c92ddcad7b24f8faa5d6978017403b01f90bf5b5/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-opensocial/c92ddcad7b24f8faa5d6978017403b01f90bf5b5/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "bulma",
+      "preset": "opensocial",
+      "drupal": false,
+      "features": [
+        "router",
+        "entity",
+        "menu",
+        "views"
+      ],
+      "drupalOnly": [],
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-opensocial",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-opensocial/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-opensocial",
+        "branch": "1.0.x",
+        "file": "components/druxt/entity/node/topic/Teaser.vue",
+        "view": "both"
+      },
+      "directory": "opensocial"
+    },
+    {
+      "name": "haven",
+      "title": "Drupal CMS Haven",
+      "description": "Drupal CMS's Haven site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with Tailwind CSS and daisyUI.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-haven/566f1888a21bd8c03ebb238ad44984fd018312e4/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-haven/566f1888a21bd8c03ebb238ad44984fd018312e4/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "daisyui",
+      "preset": "haven",
+      "drupal": false,
+      "features": [
+        "canvas",
+        "router",
+        "menu",
+        "metatags",
+        "views",
+        "entity"
+      ],
+      "drupalOnly": [],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-haven",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-haven/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-haven",
+        "branch": "1.0.x",
+        "file": "components/druxt/canvas/sdc/haven-theme/Heading.vue",
+        "view": "both"
+      },
+      "directory": "haven"
+    },
+    {
+      "name": "mercury",
+      "title": "Drupal CMS Mercury",
+      "description": "Drupal CMS's Mercury Demo site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with UnoCSS.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/5b7c13a02ba6cbba8e0fbb91a3f02b2a4a0460e0/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-mercury/5b7c13a02ba6cbba8e0fbb91a3f02b2a4a0460e0/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "unocss",
+      "preset": "mercury",
+      "drupal": false,
+      "features": [
+        "canvas",
+        "router",
+        "menu",
+        "metatags",
+        "views"
+      ],
+      "drupalOnly": [
+        "views"
+      ],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-mercury",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-mercury",
+        "branch": "1.0.x",
+        "file": "components/druxt/canvas/sdc/mercury/Heading.vue",
+        "view": "both"
+      },
+      "directory": "mercury"
+    },
+    {
+      "name": "dashi",
+      "title": "Drupal CMS Dashi",
+      "description": "Drupal CMS's Dashi food magazine on Nuxt 2: Canvas pages rendered through Druxt wrapper components, with recipes and articles from views, styled with Tailwind CSS.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/3bf6aac46c865c6daa8964a1495bfc71401bfdd4/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-dashi/3bf6aac46c865c6daa8964a1495bfc71401bfdd4/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "nuxt",
+      "rendererVersion": "2",
+      "ui": "tailwind",
+      "preset": "dashi",
+      "drupal": false,
+      "features": [
+        "canvas",
+        "router",
+        "menu",
+        "breadcrumb",
+        "views",
+        "entity",
+        "metatags",
+        "search"
+      ],
+      "drupalOnly": [
+        "search"
+      ],
+      "license": "MIT AND GPL-2.0-or-later",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-dashi",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-dashi/tree/1.0.x"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-dashi",
+        "branch": "1.0.x",
+        "file": "components/druxt/canvas/sdc/dashi-theme/Heading.vue",
+        "view": "both"
+      },
+      "directory": "dashi"
+    },
+    {
+      "name": "vue",
+      "title": "Vue",
+      "description": "Druxt's client and store in a Vue 2 app with no Nuxt: drag Umami's recipes onto a week, and the totals and shopping list follow.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-vue/0c18314284b0d4c04c3e4463cd8de3c29076771a/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-vue/0c18314284b0d4c04c3e4463cd8de3c29076771a/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "vue",
+      "rendererVersion": "2.7",
+      "ui": "tailwind",
+      "preset": "umami",
+      "drupal": false,
+      "features": [
+        "client",
+        "store",
+        "no-nuxt"
+      ],
+      "drupalOnly": [],
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-vue",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-vue/tree/1.0.x?file=src/pages/Planner.vue&view=preview"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-vue",
+        "branch": "1.0.x",
+        "file": "src/pages/Planner.vue",
+        "view": "preview"
+      },
+      "directory": "vue"
+    },
+    {
+      "name": "nodejs",
+      "title": "Node.js",
+      "description": "A command-line tool on Druxt's clients in plain Node.js, with no Vue and no Nuxt: it lists a Drupal's resource types and views, prints schemas, samples entities and writes Druxt Entity wrapper stubs.",
+      "poster": "https://raw.githubusercontent.com/druxt/druxt-example-nodejs/fa024eb7182c5ca541ddc84fbd4a572a5bc61998/docs/poster.webp",
+      "posterWide": "https://raw.githubusercontent.com/druxt/druxt-example-nodejs/fa024eb7182c5ca541ddc84fbd4a572a5bc61998/docs/poster-wide.webp",
+      "druxt": "1.0.x",
+      "renderer": "node",
+      "rendererVersion": "18",
+      "ui": "none",
+      "preset": "umami",
+      "drupal": false,
+      "features": [
+        "client",
+        "schema",
+        "no-nuxt"
+      ],
+      "drupalOnly": [],
+      "license": "MIT",
+      "links": {
+        "repository": "https://github.com/druxt/druxt-example-nodejs",
+        "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-nodejs/tree/1.0.x?file=README.md"
+      },
+      "stackblitz": {
+        "repo": "druxt/druxt-example-nodejs",
+        "branch": "1.0.x",
+        "file": "README.md",
+        "view": "editor"
+      },
+      "directory": "nodejs"
     }
   ]
 }
