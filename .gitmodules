@@ -2,6 +2,18 @@
 	path = umami
 	url = https://github.com/druxt/druxt-example-umami.git
 	branch = 1.0.x
+[submodule "commerce"]
+	path = commerce
+	url = https://github.com/druxt/druxt-example-commerce.git
+	branch = 1.0.x
+[submodule "localgov"]
+	path = localgov
+	url = https://github.com/druxt/druxt-example-localgov.git
+	branch = 1.0.x
+[submodule "opensocial"]
+	path = opensocial
+	url = https://github.com/druxt/druxt-example-opensocial.git
+	branch = 1.0.x
 [submodule "haven"]
 	path = haven
 	url = https://github.com/druxt/druxt-example-haven.git
